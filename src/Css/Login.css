@@ -1,0 +1,40 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 12px;
+  padding: 16px 8px;
+}
+
+.login-subtitle {
+  text-transform: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.login-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.login-input {
+  margin-bottom: 16px;
+  --padding-start: 8px;
+}
+
+.login-button {
+  margin-top: 24px;
+  --border-radius: 12px;
+  text-transform: none;
+  font-weight: 500;
+  height: 46px;
+}
