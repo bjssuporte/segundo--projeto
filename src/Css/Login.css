@@ -1,3 +1,7 @@
+.login-content {
+  --background: #aebfcd url('../assets/login-background.png') center / cover no-repeat;
+}
+
 .login-container {
   display: flex;
   flex-direction: column;
@@ -33,7 +37,16 @@
 
 .login-button {
   margin-top: 24px;
-  --border-radius: 12px;
+  /* As variáveis do Ionic estilizam o botão interno, inclusive com fill="clear". */
+  --background: #22c55e;
+  --color: var(--ion-color-secondary);
+  --color-hover: var(--ion-color-secondary);
+  --color-focused: var(--ion-color-secondary);
+  --color-activated: var(--ion-color-secondary);
+  --background-hover: var(--ion-color-secondary);
+  --background-focused: var(--ion-color-secondary);
+  --ripple-color: var(--ion-color-secondary);
+  --border-radius: 40px;
   text-transform: none;
   font-weight: 500;
   height: 46px;

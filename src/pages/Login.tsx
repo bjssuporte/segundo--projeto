@@ -14,7 +14,7 @@ import {
   useIonRouter,
 } from '@ionic/react';
 import { personOutline, lockClosedOutline } from 'ionicons/icons';
-import './Login.css';
+import '../Css/Login.css';
 
 const Login: React.FC = () => {
   const router = useIonRouter();
@@ -27,42 +27,28 @@ const Login: React.FC = () => {
 
   return (
     <IonPage>
-      <IonContent className="ion-padding">
+      <IonContent className="ion-padding login-content">
         <div className="login-container">
           <IonCard className="login-card">
             <IonCardHeader className="ion-text-center">
-              <IonCardSubtitle className="login-subtitle">
-                Faça login para continuar
-              </IonCardSubtitle>
-              <IonCardTitle className="login-title">
+              <IonCardSubtitle className="login-subtitle">Faça login para continuar</IonCardSubtitle>
+              <IonCardTitle color="success" className="login-title">
                 Bem-vindo
               </IonCardTitle>
             </IonCardHeader>
 
             <IonCardContent>
               <form onSubmit={handleLogin}>
-                <IonInput
-                  placeholder="Username"
-                  type="text"
-                  className="login-input"
-                >
+                <IonInput placeholder="Username" type="text" className="login-input">
                   <IonIcon slot="start" icon={personOutline} />
                 </IonInput>
 
-                <IonInput
-                  placeholder="Password"
-                  type="password"
-                  className="login-input"
-                >
+                <IonInput placeholder="Password" type="password" className="login-input">
                   <IonIcon slot="start" icon={lockClosedOutline} />
                   <IonInputPasswordToggle slot="end" />
                 </IonInput>
 
-                <IonButton
-                  expand="block"
-                  type="submit"
-                  className="login-button"
-                >
+                <IonButton expand="block" type="submit" fill="clear" className="login-button">
                   Sign In
                 </IonButton>
               </form>

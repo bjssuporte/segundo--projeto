@@ -1,6 +1,6 @@
 import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { Navigate, Route } from 'react-router-dom';
+import { matchPath, Navigate, Route, useLocation } from 'react-router-dom';
 
 import Menu from './components/Menu';
 import Page from './pages/Page';
@@ -39,19 +39,30 @@ import './theme/variables.css';
 
 setupIonicReact();
 
+const AppRoutes: React.FC = () => {
+  const { pathname } = useLocation();
+  const showMenu = pathname === '/home' || matchPath('/page/:name', pathname) !== null;
+
+  return (
+    <IonSplitPane contentId="main" when={showMenu ? 'lg' : false}>
+      <Menu disabled={!showMenu} />
+      <IonRouterOutlet id="main">
+        <Route path="/login" element={<Login />} />
+        <Route path="/loader" element={<Loader />} />
+        <Route path="/home" element={<Page />} />
+        <Route path="/page/:name" element={<Page />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </IonRouterOutlet>
+    </IonSplitPane>
+  );
+};
+
 const App: React.FC = () => {
   return (
     <IonApp>
       <IonReactRouter>
-        <IonSplitPane contentId="main">
-          <Menu />
-          <IonRouterOutlet id="main">
-            <Route path="/" element={<Navigate to="/folder/Inbox" replace />} />
-            <Route path="/folder/:name" element={<Page />} />
-            <Route path="/loader" element={<Loader />} />
-            <Route path="/login" element={<Login />} />
-          </IonRouterOutlet>
-        </IonSplitPane>
+        <AppRoutes />
       </IonReactRouter>
     </IonApp>
   );

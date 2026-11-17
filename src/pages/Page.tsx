@@ -5,7 +5,7 @@ import { useParams } from 'react-router';
 import '../Css/Page.css';
 
 const Page: React.FC = () => {
-  const { name = '' } = useParams<{ name: string }>();
+  const { name = 'Início' } = useParams<{ name: string }>();
 
   return (
     <IonPage>
