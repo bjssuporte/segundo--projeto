@@ -18,6 +18,12 @@ const appPages: AppPage[] = [
     iosIcon: homeOutline,
     mdIcon: homeSharp,
   },
+  {
+    title: 'Login',
+    url: routes.login,
+    iosIcon: homeOutline,
+    mdIcon: homeSharp,
+  },
 ];
 
 const Menu: React.FC<{ disabled?: boolean }> = ({ disabled = false }) => {
