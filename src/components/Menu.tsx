@@ -1,6 +1,7 @@
 import { IonContent, IonIcon, IonItem, IonLabel, IonList, IonListHeader, IonMenu, IonMenuToggle } from '@ionic/react';
 import { homeOutline, homeSharp } from 'ionicons/icons';
-import { useLocation } from 'react-router-dom';
+import { matchPath, useLocation } from 'react-router-dom';
+import { routes } from '../routes';
 import './Menu.css';
 
 interface AppPage {
@@ -13,7 +14,7 @@ interface AppPage {
 const appPages: AppPage[] = [
   {
     title: 'Início',
-    url: '/home',
+    url: routes.home,
     iosIcon: homeOutline,
     mdIcon: homeSharp,
   },
@@ -27,11 +28,11 @@ const Menu: React.FC<{ disabled?: boolean }> = ({ disabled = false }) => {
       <IonContent>
         <IonList id="inbox-list">
           <IonListHeader>Menu</IonListHeader>
-          {appPages.map((appPage, index) => {
+          {appPages.map((appPage) => {
             return (
-              <IonMenuToggle key={index} autoHide={false}>
+              <IonMenuToggle key={appPage.url} autoHide={false}>
                 <IonItem
-                  className={location.pathname === appPage.url ? 'selected' : ''}
+                  className={matchPath(appPage.url, location.pathname) ? 'selected' : undefined}
                   routerLink={appPage.url}
                   routerDirection="none"
                   lines="none"

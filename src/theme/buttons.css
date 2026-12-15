@@ -1,0 +1,14 @@
+.app-button {
+  --background: #22c55e2d;
+  --color: var(--ion-color-secondary);
+  --color-hover: var(--ion-color-secondary);
+  --color-focused: var(--ion-color-secondary);
+  --color-activated: var(--ion-color-secondary);
+  --background-hover: var(--ion-color-secondary);
+  --background-focused: var(--ion-color-secondary);
+  --ripple-color: var(--ion-color-secondary);
+  --border-radius: 40px;
+  text-transform: none;
+  font-weight: 500;
+  height: 46px;
+}

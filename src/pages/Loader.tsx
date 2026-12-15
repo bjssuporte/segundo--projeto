@@ -1,6 +1,6 @@
 import { IonContent, IonPage, IonSpinner } from '@ionic/react';
 
-import '../Css/Loader.css';
+import './Loader.css';
 
 const Loader: React.FC = () => {
   return (

@@ -1,11 +1,19 @@
-import { IonButtons, IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import { useParams } from 'react-router';
-
-// import ExploreContainer from '../components/ExploreContainer';
-import '../Css/Page.css';
+import {
+  IonButton,
+  IonButtons,
+  IonContent,
+  IonHeader,
+  IonMenuButton,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/react';
+import { useParams } from 'react-router-dom';
+import { routes } from '../routes';
 
 const Page: React.FC = () => {
-  const { name = 'Início' } = useParams<{ name: string }>();
+  const { name = 'home' } = useParams<{ name: string }>();
+  const title = name.toLowerCase() === 'home' ? 'Início' : name;
 
   return (
     <IonPage>
@@ -14,17 +22,21 @@ const Page: React.FC = () => {
           <IonButtons slot="start">
             <IonMenuButton />
           </IonButtons>
-          <IonTitle>{name}</IonTitle>
+          <IonTitle>{title}</IonTitle>
         </IonToolbar>
       </IonHeader>
 
       <IonContent fullscreen>
         <IonHeader collapse="condense">
           <IonToolbar>
-            <IonTitle size="large">{name}</IonTitle>
+            <IonTitle size="large">{title}</IonTitle>
           </IonToolbar>
         </IonHeader>
-        {/* <ExploreContainer name={name} /> */}
+        <div className="ion-padding ion-text-center div-button">
+          <IonButton routerLink={routes.login} fill="clear" className="app-button">
+            Login
+          </IonButton>
+        </div>
       </IonContent>
     </IonPage>
   );
