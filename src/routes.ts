@@ -3,5 +3,7 @@ export const routes = {
   namedPage: '/page/:name',
   login: '/login',
   register: '/register',
+  cadastrados: '/cadastrados',
   loader: '/loader',
+  teste: '/teste',
 } as const;

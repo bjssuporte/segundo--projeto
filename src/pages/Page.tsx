@@ -1,14 +1,13 @@
 import {
   IonButton,
-  IonButtons,
   IonContent,
   IonHeader,
-  IonMenuButton,
   IonPage,
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
 import { useParams } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
 import { routes } from '../routes';
 
 const Page: React.FC = () => {
@@ -17,14 +16,7 @@ const Page: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonMenuButton />
-          </IonButtons>
-          <IonTitle>{title}</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+      <PageHeader title={title} />
 
       <IonContent fullscreen>
         <IonHeader collapse="condense">

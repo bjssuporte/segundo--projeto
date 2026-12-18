@@ -1,51 +1,57 @@
-import { IonContent, IonIcon, IonItem, IonLabel, IonList, IonListHeader, IonMenu, IonMenuToggle } from '@ionic/react';
-import { homeOutline, homeSharp } from 'ionicons/icons';
+import {
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonListHeader,
+  IonMenu,
+  IonMenuToggle,
+} from '@ionic/react';
+import {
+  flaskOutline,
+  homeOutline,
+  hourglassOutline,
+  logInOutline,
+  peopleOutline,
+  personAddOutline,
+} from 'ionicons/icons';
 import { matchPath, useLocation } from 'react-router-dom';
 import { routes } from '../routes';
 import './Menu.css';
 
-interface AppPage {
-  url: string;
-  iosIcon: string;
-  mdIcon: string;
-  title: string;
-}
-
-const appPages: AppPage[] = [
-  {
-    title: 'Início',
-    url: routes.home,
-    iosIcon: homeOutline,
-    mdIcon: homeSharp,
-  },
-  {
-    title: 'Login',
-    url: routes.login,
-    iosIcon: homeOutline,
-    mdIcon: homeSharp,
-  },
+const appPages = [
+  { title: 'Início', url: routes.home, icon: homeOutline },
+  { title: 'Login', url: routes.login, icon: logInOutline },
+  { title: 'Cadastro', url: routes.register, icon: personAddOutline },
+  { title: 'Cadastrados', url: routes.cadastrados, icon: peopleOutline },
+  { title: 'Carregando', url: routes.loader, icon: hourglassOutline },
+  { title: 'Teste', url: routes.teste, icon: flaskOutline },
 ];
 
-const Menu: React.FC<{ disabled?: boolean }> = ({ disabled = false }) => {
-  const location = useLocation();
+const Menu: React.FC = () => {
+  const { pathname } = useLocation();
 
   return (
-    <IonMenu contentId="main" type="overlay" disabled={disabled}>
+    <IonMenu contentId="main" type="overlay">
       <IonContent>
         <IonList id="inbox-list">
           <IonListHeader>Menu</IonListHeader>
-          {appPages.map((appPage) => {
+          {appPages.map(({ title, url, icon }) => {
+            const isCurrentPage = matchPath(url, pathname) !== null;
+
             return (
-              <IonMenuToggle key={appPage.url} autoHide={false}>
+              <IonMenuToggle key={url} autoHide={false}>
                 <IonItem
-                  className={matchPath(appPage.url, location.pathname) ? 'selected' : undefined}
-                  routerLink={appPage.url}
+                  aria-current={isCurrentPage ? 'page' : 'false'}
+                  className={isCurrentPage ? 'selected' : undefined}
+                  routerLink={url}
                   routerDirection="none"
                   lines="none"
                   detail={false}
                 >
-                  <IonIcon aria-hidden="true" slot="start" ios={appPage.iosIcon} md={appPage.mdIcon} />
-                  <IonLabel>{appPage.title}</IonLabel>
+                  <IonIcon aria-hidden="true" slot="start" icon={icon} />
+                  <IonLabel>{title}</IonLabel>
                 </IonItem>
               </IonMenuToggle>
             );

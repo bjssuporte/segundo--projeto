@@ -1,12 +1,14 @@
 import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { matchPath, Navigate, Route, useLocation } from 'react-router-dom';
+import { Navigate, Route } from 'react-router-dom';
 
 import Menu from './components/Menu';
 import Loader from './pages/Loader';
 import Login from './pages/Login';
 import Page from './pages/Page';
 import Register from './pages/Register';
+import Cadastrados from './pages/Cadastrados';
+import Teste from './pages/Teste.jsx';
 import { routes } from './routes';
 
 /* Core CSS required for Ionic components to work properly */
@@ -43,17 +45,16 @@ import './theme/buttons.css';
 setupIonicReact();
 
 const AppRoutes: React.FC = () => {
-  const { pathname } = useLocation();
-  const showMenu = matchPath(routes.namedPage, pathname) !== null;
-
   return (
-    <IonSplitPane contentId="main" when={showMenu ? 'lg' : false}>
-      <Menu disabled={!showMenu} />
+    <IonSplitPane contentId="main" when="lg">
+      <Menu />
       <IonRouterOutlet id="main">
         <Route path={routes.login} element={<Login />} />
         <Route path={routes.register} element={<Register />} />
         <Route path={routes.loader} element={<Loader />} />
+        <Route path={routes.teste} element={<Teste />} />
         <Route path={routes.namedPage} element={<Page />} />
+        <Route path={routes.cadastrados} element={<Cadastrados />} />
         <Route path="/home" element={<Navigate to={routes.home} replace />} />
         <Route path="*" element={<Navigate to={routes.home} replace />} />
       </IonRouterOutlet>

@@ -14,6 +14,7 @@ import {
   useIonRouter,
 } from '@ionic/react';
 import { personOutline, lockClosedOutline } from 'ionicons/icons';
+import PageHeader from '../components/PageHeader';
 import { routes } from '../routes';
 import './Auth.css';
 
@@ -28,6 +29,7 @@ const Login: React.FC = () => {
 
   return (
     <IonPage>
+      <PageHeader title="Login" />
       <IonContent className="ion-padding auth-content">
         <div className="auth-container">
           <IonCard className="auth-card">

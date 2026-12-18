@@ -1,147 +1,97 @@
-import { type FormEvent, useState } from 'react';
-import {
-  IonBackButton,
-  IonButton,
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardSubtitle,
-  IonCardTitle,
-  IonContent,
-  IonIcon,
-  IonInput,
-  IonInputPasswordToggle,
-  IonPage,
-  IonText,
-  useIonRouter,
-} from '@ionic/react';
-import { lockClosedOutline, personOutline } from 'ionicons/icons';
-import { routes } from '../routes';
-import './Auth.css';
-
-const minimumPasswordLength = 8;
+import { useEffect, useState, type FormEvent } from 'react';
+import { IonCard, IonButton, IonItem, IonInput, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonPage, IonText } from '@ionic/react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import { getRegistrations, saveRegistration, updateRegistration } from '../data/registrationStorage';
+import './Register.css';
 
 const Register: React.FC = () => {
-  const router = useIonRouter();
-  const [error, setError] = useState('');
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const editIndex = Number(searchParams.get('edit'));
+    const isEditing = searchParams.has('edit') && Number.isInteger(editIndex) && editIndex >= 0;
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [passwordConfirmation, setPasswordConfirmation] = useState('');
+    const [phone, setPhone] = useState('');
+    const [passwordError, setPasswordError] = useState('');
 
-  const handleRegister = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-    const name = String(fields.get('name') ?? '').trim();
-    const password = String(fields.get('password') ?? '');
+    useEffect(() => {
+        const registration = isEditing ? getRegistrations()[editIndex] : undefined;
+        if (isEditing && !registration) {
+            navigate('/cadastrados');
+            return;
+        }
 
-    if (!name || password.length < minimumPasswordLength || !form.checkValidity()) {
-      setError('Informe nome, e-mail válido e senha de pelo menos 8 caracteres.');
-      return;
-    }
+        setName(registration?.name ?? '');
+        setEmail(registration?.email ?? '');
+        setPhone(registration?.phone ?? '');
+        setPassword('');
+        setPasswordConfirmation('');
+        setPasswordError('');
+    }, [editIndex, isEditing, navigate]);
 
-    if (password !== fields.get('passwordConfirmation')) {
-      setError('As senhas precisam ser iguais.');
-      return;
-    }
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
 
-    setError('');
-    // O cadastro acadêmico apenas simula o fluxo até a página inicial.
-    router.push(routes.home, 'root', 'replace');
-  };
+        if (password !== passwordConfirmation) {
+            setPasswordError('As senhas não coincidem.');
+            return;
+        }
 
-  return (
-    <IonPage>
-      <IonContent className="ion-padding auth-content">
-        <div className="auth-container">
-          <IonCard className="auth-card">
-            <IonBackButton defaultHref={routes.login} text="Voltar" />
-            <IonCardHeader className="ion-text-center">
-              <IonCardSubtitle className="auth-subtitle">Faça seu cadastro</IonCardSubtitle>
-              <IonCardTitle color="success" className="auth-title">
-                Cadastro App 2
-              </IonCardTitle>
-            </IonCardHeader>
+        if (isEditing) {
+            updateRegistration(editIndex, { name, email, phone });
+        } else {
+            saveRegistration({ name, email, phone });
+            setName('');
+            setEmail('');
+            setPhone('');
+        }
+        setPassword('');
+        setPasswordConfirmation('');
+        setPasswordError('');
+        navigate('/cadastrados');
+    };
 
-            <IonCardContent>
-              <form noValidate onSubmit={handleRegister}>
-                <IonInput
-                  aria-label="Nome"
-                  placeholder="Nome"
-                  name="name"
-                  autocomplete="name"
-                  color="medium"
-                  className="auth-input"
-                  required
-                >
-                  <IonIcon slot="start" icon={personOutline} />
-                </IonInput>
+    return (
+        <IonPage>
+            <PageHeader title={isEditing ? 'Editar cadastro' : 'Cadastro'} />
+            <IonContent className="tela-register">
+                <form onSubmit={handleSubmit}>
+                    <IonCard>
+                        <IonCardHeader>
+                            <IonCardTitle color="success">
+                                {isEditing ? 'Atualizar informações' : 'Cadastro de informações'}
+                            </IonCardTitle>
+                        </IonCardHeader>
 
-                <IonInput
-                  aria-label="E-mail"
-                  placeholder="E-mail"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  color="medium"
-                  className="auth-input"
-                  required
-                >
-                  <IonIcon slot="start" icon={personOutline} />
-                </IonInput>
+                        <IonCardContent>
+                            <IonItem>
+                                <IonInput required type="text" label="Nome" labelPlacement="floating" placeholder="Insira o seu nome" value={name} onIonInput={(event) => setName(event.detail.value ?? '')}></IonInput>
+                            </IonItem>
+                            <IonItem>
+                                <IonInput required type="email" label="E-mail" labelPlacement="floating" placeholder="Insira o seu e-mail" value={email} onIonInput={(event) => setEmail(event.detail.value ?? '')}></IonInput>
+                            </IonItem>
+                            <IonItem>
+                                <IonInput required={!isEditing} type="password" label="Senha" labelPlacement="floating" placeholder={isEditing ? 'Deixe em branco para manter a senha' : 'Insira a sua senha'} value={password} onIonInput={(event) => setPassword(event.detail.value ?? '')}></IonInput>
+                            </IonItem>
+                            <IonItem>
+                                <IonInput required={!isEditing} type="password" label="Confirme sua senha" labelPlacement="floating" placeholder={isEditing ? 'Deixe em branco para manter a senha' : 'Confirme a sua senha'} value={passwordConfirmation} onIonInput={(event) => setPasswordConfirmation(event.detail.value ?? '')}></IonInput>
+                            </IonItem>
+                            <IonItem>
+                                <IonInput required type="tel" label="Telefone" labelPlacement="floating" placeholder="Insira o seu telefone" value={phone} onIonInput={(event) => setPhone(event.detail.value ?? '')}></IonInput>
+                            </IonItem>
 
-                <IonInput
-                  aria-label="Senha"
-                  placeholder="Senha"
-                  name="password"
-                  type="password"
-                  autocomplete="new-password"
-                  minlength={minimumPasswordLength}
-                  color="medium"
-                  className="auth-input"
-                  required
-                >
-                  <IonIcon slot="start" icon={lockClosedOutline} />
-                  <IonInputPasswordToggle color="medium" slot="end" />
-                </IonInput>
+                            {passwordError && <IonText color="danger"><p>{passwordError}</p></IonText>}
 
-                <IonInput
-                  aria-label="Confirmar Senha"
-                  aria-required="true"
-                  placeholder="Confirmar Senha"
-                  name="passwordConfirmation"
-                  type="password"
-                  autocomplete="new-password"
-                  color="medium"
-                  className="auth-input"
-                >
-                  <IonIcon slot="start" icon={lockClosedOutline} />
-                  <IonInputPasswordToggle color="medium" slot="end" />
-                </IonInput>
-
-                <IonInput
-                  aria-label="Telefone"
-                  placeholder="Telefone"
-                  name="phone"
-                  type="tel"
-                  autocomplete="tel"
-                  color="medium"
-                  className="auth-input"
-                />
-
-                {error && (
-                  <IonText color="danger">
-                    <p role="alert">{error}</p>
-                  </IonText>
-                )}
-
-                <IonButton type="submit" fill="clear" className="app-button">
-                  Cadastrar
-                </IonButton>
-              </form>
-            </IonCardContent>
-          </IonCard>
-        </div>
-      </IonContent>
-    </IonPage>
-  );
+                            <IonButton type="submit" expand="block" color="success">Confirma</IonButton>
+                        </IonCardContent>
+                    </IonCard>
+                </form>
+            </IonContent>
+        </IonPage>
+    );
 };
 
 export default Register;
